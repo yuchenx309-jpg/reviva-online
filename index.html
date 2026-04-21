@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReViva — Biblia Sacra Vulgata</title>
+  <style>
+   @font-face {
+  font-family: 'Huiwen';
+  src: url('fonts/Huiwen-mincho.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant';
+  src: url('fonts/CormorantGaramond-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant';
+  src: url('fonts/CormorantGaramond-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant';
+  src: url('fonts/CormorantGaramond-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant';
+  src: url('fonts/CormorantGaramond-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant';
+  src: url('fonts/CormorantGaramond-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #f5f2ec;
+      --ink: #111111;
+      --paper: #efecde;
+      --paper-edge: #c9c2aa;
+      --paper-shadow: rgba(0,0,0,0.14);
+      --wood-dark: #6a6248;
+      --wood-mid: #9c9473;
+      --wood-light: #b0a987;
+      --ref: #bc3430;
+      --muted: #6f6b58;
+      --line: rgba(0,0,0,0.75);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+html {
+  cursor: url('cursor.png') 16 16, auto;
+}
+
+body {
+  font-family: 'Huiwen''Cormorant', 'Huiwen', Georgia, serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a,
+button {
+  text-decoration: none;
+  color: inherit;
+  cursor: url('cursor.png') 16 16, pointer;
+}
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 34px 26px 48px;
+      position: relative;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 110px;
+      height: 38px;
+      border-radius: 999px;
+      background: #000;
+      color: #fff;
+      border: none;
+      font-family: 'Huiwen', Georgia, serif;
+      font-size: 15px;
+      line-height: 1;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.15) inset;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+
+    .nav-btn:hover { transform: translateY(-1px); opacity: .9; }
+
+    .hero {
+      position: relative;
+      min-height: 620px;
+    }
+
+    .title {
+      font-size: clamp(52px, 6vw, 78px);
+      line-height: 1;
+      margin: 0 0 12px;
+      letter-spacing: -0.04em;
+      font-weight: 400;
+      opacity: 0;
+       margin-top: -40px;
+      transform: translateY(20px);
+    }
+
+   .stage {
+  position: relative;
+  width: 100%;
+  height: 330px;
+  margin-top: 3px;
+  user-select: none;
+  cursor: url('cursor.png') 16 16, grab;
+  overflow: hidden;
+}
+
+.stage:active {
+  cursor: url('cursor.png') 16 16, grabbing;
+}
+
+.stage * {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+    .parchment {
+      position: absolute;
+      top: 62px;
+      left: 32px;
+      height: 208px;
+      width: 0;
+      background: var(--paper);
+      border: 1px solid var(--paper-edge);
+      box-shadow: 0 5px 16px var(--paper-shadow);
+      overflow: hidden;
+      will-change: width;
+    }
+
+    .parchment::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 12px;
+      height: 100%;
+      background: linear-gradient(to right, rgba(0,0,0,0.06), rgba(0,0,0,0));
+      opacity: .25;
+      pointer-events: none;
+    }
+
+    .verse-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(112px, 1fr));
+      gap: 0;
+      height: 100%;
+      min-width: 720px;
+    }
+
+    .verse-col {
+      padding: 18px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-left: 1px solid rgba(161,154,121,.22);
+    }
+
+    .verse-col:first-child { border-left: none; }
+
+    .v-head {
+      display: flex;
+      gap: 6px;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+
+    .v-num {
+      font-size: 13px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .v-ref {
+      font-size: 12px;
+      color: var(--ref);
+      flex: 1 1 auto;
+    }
+
+    .v-text {
+      font-size: 14px;
+      line-height: 1.35;
+      max-width: 11ch;
+    }
+
+    .roller {
+  position: absolute;
+  top: -110px;
+  left: 0;
+  width: 139px;
+  height: 580px;
+  z-index: 3;
+  will-change: left;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+   overflow: visible;
+}
+
+.roller-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+   transform: scale(0.9);
+  transform-origin: center center;
+}
+
+.roller-edge-paper {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+    .hint {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: .18em;
+      color: var(--muted);
+      opacity: 0;
+    }
+
+    .waves {
+      position: relative;
+      margin-top: -2px;
+      padding-top: 8px;
+    }
+
+    .wave-row {
+      position: relative;
+      margin-bottom: 2px;
+    }
+
+    .wave-row svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .wave-tag {
+      position: absolute;
+      font-size: 15px;
+      line-height: 1;
+      padding: 2px 8px;
+      background: var(--bg);
+    }
+
+    .wave-tag.creatio { left: 8%; top: 18%; }
+    .wave-tag.redemptio { left: 51%; top: 38%; transform: translateX(-50%); }
+    .wave-tag.sapientia { left: 73%; top: 12%; }
+
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: .12em;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .shell { padding: 22px 16px 36px; }
+      .topbar { gap: 10px; }
+      .nav-btn { min-width: 96px; height: 36px; font-size: 14px; }
+      .hero { min-height: 520px; }
+      .stage { height: 400px; }
+      .parchment { top: 54px; height: 176px; }
+      .roller { width: 66px; height: 204px; top: 34px; }
+      .verse-strip { min-width: 620px; grid-template-columns: repeat(5, 124px); }
+      .v-text { font-size: 13px; }
+      .wave-tag { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <a href="oracle.html" class="nav-btn">Seek Wisdom</a>
+      <a href="about.html" class="nav-btn">About</a>
+    </div>
+
+    <section class="hero">
+      <h1 class="title">Reviva.</h1>
+
+      <div class="stage" id="stage">
+        <div class="parchment" id="parchment">
+          <div class="verse-strip" id="verseStrip"></div>
+        </div>
+
+        <div class="roller" id="roller" aria-hidden="true">
+  <img src="/scroll-photo.png" alt="scroll" class="roller-photo">
+  <div class="roller-edge-paper hidden-edge" id="rollerEdgePaper"></div>
+</div>
+      </div>
+
+      <div class="hint" id="hint">DRAG OR SCROLL TO UNROLL</div>
+
+      <section class="waves">
+        <div class="wave-row">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1279 95" fill="none">
+            <path d="M0 0.499512C143.988 6.84042 245.008 65.1416 277.519 93.4995L312.209 46.9995H376.561L408.234 62.3234L470.575 71.8347C473.76 71.8347 483.748 71.8347 498.227 71.8347C512.706 71.8347 587.381 43.6529 622.909 29.562L696.814 62.3234C723.795 65.4938 781.377 71.8347 795.856 71.8347C810.335 71.8347 917.186 71.8347 968.802 71.8347L1012.54 46.9995C1019.41 48.0563 1038.28 54.5029 1058.79 71.8347C1079.31 89.1666 1132.03 93.4995 1155.83 93.4995H1222.19C1222.86 93.4995 1228.22 93.4995 1244.31 93.4995C1264.42 93.4995 1269.45 93.4995 1279 93.4995" stroke="black" stroke-width="1"/>
+          </svg>
+          <div class="wave-tag creatio">Creatio</div>
+        </div>
+
+        <div class="wave-row">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1277 53" fill="none">
+            <path d="M0.0831299 0.539429L172.083 29.5394L239.583 0.539429L373.083 51.5394L612.583 29.5394L749.583 51.5394L877.583 29.5394H1091.58L1128.08 51.5394H1276.08" stroke="black" stroke-width="1"/>
+          </svg>
+          <div class="wave-tag redemptio">Redemptio</div>
+        </div>
+
+        <div class="wave-row">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 55" fill="none">
+            <path d="M-1 22.524H183.5L249 0.524048L324 22.524H403L454 41.024L556.5 53.524L655 22.524L790.5 41.024H903.5L1090 22.524L1170.5 41.024H1280" stroke="black" stroke-width="1"/>
+          </svg>
+          <div class="wave-tag sapientia">Sapientia</div>
+        </div>
+      </section>
+    </section>
+
+    <footer>ReViva — Created by YUCHEN · MUST · yuchenx309@gmail.com</footer>
+  </div>
+
+  <script>
+    const verses = [
+      { ref: 'Psalmus 46:10', text: 'Vacate et videte quoniam ego sum Deus.' },
+      { ref: 'Proverbia 3:5', text: 'Habe fiduciam in Domino ex toto corde tuo et ne innitaris prudentiae tuae.' },
+      { ref: 'Ecclesiastes 3:1', text: 'Omnia tempus habent, et suis spatiis transeunt universa sub caelo.' },
+      { ref: 'Isaias 41:10', text: 'Noli timere quia ego tecum sum; ne declines quia ego Deus tuus.' },
+      { ref: 'Iohannes 1:1', text: 'In principio erat Verbum et Verbum erat apud Deum et Deus erat Verbum.' }
+    ];
+
+    const verseStrip = document.getElementById('verseStrip');
+    verses.forEach((v, index) => {
+      const col = document.createElement('div');
+      col.className = 'verse-col';
+      col.innerHTML = `
+        <div class="v-head">
+          <span class="v-num">${String(index + 1).padStart(2, '0')}.</span>
+          <span class="v-ref">${v.ref}</span>
+        </div>
+        <div class="v-text">${v.text}</div>
+      `;
+      verseStrip.appendChild(col);
+    });
+
+   if (window.gsap) {
+  gsap.to('.title', {
+    opacity: 1,
+    y: 0,
+    duration: 1,
+    ease: 'power3.out',
+    delay: 0.15
+  });
+} else {
+  const title = document.querySelector('.title');
+  if (title) {
+    title.style.opacity = '1';
+    title.style.transform = 'translateY(0)';
+  }
+}
+    const stage = document.getElementById('stage');
+    const parchment = document.getElementById('parchment');
+    const roller = document.getElementById('roller');
+    const rollerEdgePaper = document.getElementById('rollerEdgePaper');
+    const hint = document.getElementById('hint');
+
+    let progress = 0;
+    let target = 0;
+    const LERP = 0.09;
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function render(p) {
+      const stageWidth = stage.clientWidth;
+      const rollerWidth = roller.offsetWidth || 84;
+      const leftStop = 0;
+      const rightStop = stageWidth - rollerWidth;
+      const rollerLeft = leftStop + (rightStop * p);
+
+      roller.style.left = `${rollerLeft}px`;
+
+      const parchmentLeft = 24;
+      const parchmentWidth = Math.max(0, rollerLeft - parchmentLeft + 26);
+      parchment.style.left = `${parchmentLeft}px`;
+      parchment.style.width = `${parchmentWidth}px`;
+
+      const rolledPaperWidth = 6 + ((1 - p) * 12);
+      rollerEdgePaper.style.width = `${rolledPaperWidth}px`;
+      rollerEdgePaper.style.opacity = 0.4 + ((1 - p) * 0.45);
+    }
+
+    function tick() {
+      progress += (target - progress) * LERP;
+      if (Math.abs(progress - target) > 0.0001) render(progress);
+      requestAnimationFrame(tick);
+    }
+
+    render(0);
+    requestAnimationFrame(tick);
+
+    if (window.gsap) {
+  setTimeout(() => {
+    gsap.to('#hint', { opacity: 0.65, duration: 0.8 });
+  }, 900);
+} else {
+  if (hint) {
+    hint.style.opacity = '0.65';
+  }
+}
+
+    stage.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  target = clamp(target + ((e.deltaY || e.deltaX) * 0.0007), 0, 1);
+}, { passive: false });
+
+let dragging = false;
+let startX = 0;
+let startTarget = 0;
+
+stage.addEventListener('pointerdown', (e) => {
+  dragging = true;
+  startX = e.clientX;
+  startTarget = target;
+  stage.setPointerCapture(e.pointerId);
+  e.preventDefault();
+});
+
+stage.addEventListener('pointermove', (e) => {
+  if (!dragging) return;
+  const delta = e.clientX - startX;
+  target = clamp(startTarget + (delta * 0.0015), 0, 1);
+});
+
+function stopDragging() {
+  dragging = false;
+}
+
+stage.addEventListener('pointerup', stopDragging);
+stage.addEventListener('pointercancel', stopDragging);
+stage.addEventListener('lostpointercapture', stopDragging);
+
+window.addEventListener('resize', () => render(progress));
+  </script>
+</body>
+</html>

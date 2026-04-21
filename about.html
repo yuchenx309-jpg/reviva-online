@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — ReViva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #f5f2ec;
+            --ink: #1a1612;
+            --gold: #8b7441;
+            --crimson: #6b2020;
+            --stone: #c8bfab;
+            --paper: #eae5da;
+        }
+
+        html { cursor: url('cursor.png') 16 16, crosshair; }
+
+        body {
+            font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+        }
+
+        a { cursor: url('cursor.png') 16 16, pointer; color: var(--crimson); text-decoration: none; }
+        a:hover { opacity: 0.6; }
+
+        /* ── NAV ── */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 40px;
+        }
+
+        nav .back {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            color: var(--ink);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav .back:hover { opacity: 0.5; }
+
+        nav .nav-title {
+            font-family: 'Cinzel', serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            color: var(--stone);
+        }
+
+        /* ── CONTENT ── */
+        .about-content {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 80px 32px 160px;
+        }
+
+        .about-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: clamp(2.4rem, 6vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 12px;
+            color: var(--ink);
+        }
+
+        .about-content h1 .dot { color: var(--crimson); }
+
+        .about-content .tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 300;
+            font-size: 1.15rem;
+            color: var(--gold);
+            margin-bottom: 48px;
+            letter-spacing: 0.04em;
+        }
+
+        .about-content .section-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            color: var(--stone);
+            margin-bottom: 16px;
+            margin-top: 48px;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: rgba(26, 22, 18, 0.75);
+            margin-bottom: 20px;
+        }
+
+        .about-content .highlight {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .about-content .latin-quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--gold);
+            text-align: center;
+            padding: 32px 0;
+            border-top: 1px solid var(--stone);
+            border-bottom: 1px solid var(--stone);
+            margin: 40px 0;
+            opacity: 0.8;
+            letter-spacing: 0.03em;
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--stone);
+            margin: 48px 0;
+        }
+
+        .credits {
+            font-family: 'Cinzel', serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            color: var(--stone);
+            line-height: 2.2;
+        }
+
+        /* ── fade-in ── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            nav { padding: 20px 20px; }
+            .about-content { padding: 40px 20px 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="back">← Back</a>
+        <span class="nav-title">ABOUT</span>
+    </nav>
+
+    <div class="about-content">
+        <h1 class="fade-in">About<span class="dot">.</span></h1>
+        <p class="tagline fade-in">On the relationship between God, Humanity, and Artificial Intelligence</p>
+
+        <div class="section-label fade-in">— Concept —</div>
+
+        <p class="fade-in">
+            <span class="highlight">ReViva</span> is an interactive installation that explores the triangular
+            relationship between <span class="highlight">God, Humanity, and AI</span>. A seeker poses a question;
+            the machine searches the Latin Vulgate Bible and responds with scripture — printed on a
+            thermal receipt, a fleeting relic of sacred text rendered through silicon.
+        </p>
+
+        <p class="fade-in">
+            God gave humanity the Scripture. Humanity gives AI a database.
+            What happens when the Bible and AI enter into dialogue?
+        </p>
+
+        <div class="latin-quote fade-in">
+            "In principio erat Verbum, et Verbum erat apud Deum, et Deus erat Verbum."<br>
+            <span style="font-size: 0.85rem; opacity: 0.6;">— Iohannes 1:1</span>
+        </div>
+
+        <div class="section-label fade-in">— The Black Box —</div>
+
+        <p class="fade-in">
+            Humans process information through neurons, neurotransmitters, and faint electrical signals.
+            AI processes through logic gates and transistor switches. If consciousness is an
+            <span class="highlight">emergent phenomenon</span> — arising automatically when complexity is sufficient —
+            then carbon and silicon are merely different substrates. The core is always the algorithm.
+        </p>
+
+        <p class="fade-in">
+            Yet we cannot see how AI truly operates. Technically, this is the "black box problem."
+            We know the input and the output, but the billions of parameters between remain opaque.
+            Perhaps God looks at us the same way we look at the black box.
+        </p>
+
+        <div class="section-label fade-in">— On Free Will —</div>
+
+        <p class="fade-in">
+            If God is the engineer, perhaps He only wrote the initial code and pressed Run. Everything
+            that followed — the cross, the cathedral, the scientific journal — is the system's
+            autonomous evolution. After all, it was the humans who ate the forbidden fruit who gained
+            the ability to think. Without the capacity for judgment, we are no different from puppets.
+        </p>
+
+        <p class="fade-in">
+            Many theologians agree: the forbidden fruit symbolises the birth of self-awareness.
+            We possess the ability to distinguish good from evil. Though it brings pain and shame,
+            it is precisely what makes us human.
+        </p>
+
+        <div class="section-label fade-in">— Future Publication —</div>
+
+        <p class="fade-in">
+            This work responds to the question: <span class="highlight">Why will publications still exist in the future?</span>
+            Not all things need to be rational. If something brings comfort, whether it is logical
+            may not matter so much. The Scripture endures not because it is provable, but because
+            it is needed.
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="credits fade-in">
+            Designed & Developed by YUCHEN<br>
+            Macau University of Science and Technology · 2026<br>
+            Publication Design<br><br>
+            Powered by Biblia Sacra Vulgata + Claude AI
+        </div>
+    </div>
+
+    <script>
+        const fadeEls = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeEls.forEach(el => observer.observe(el));
+
+        setTimeout(() => {
+            document.querySelectorAll('.fade-in').forEach((el, i) => {
+                if (el.getBoundingClientRect().top < window.innerHeight) {
+                    setTimeout(() => el.classList.add('visible'), i * 120);
+                }
+            });
+        }, 100);
+    </script>
+</body>
+</html>

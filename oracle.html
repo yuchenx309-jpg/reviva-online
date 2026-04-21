@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReViva — Oracle</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        @font-face {
+            font-family: 'Huiwen';
+            src: url('fonts/Huiwen-mincho.otf') format('opentype');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Cormorant';
+            src: url('fonts/CormorantGaramond-Light.ttf') format('truetype');
+            font-weight: 300;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Cormorant';
+            src: url('fonts/CormorantGaramond-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Cormorant';
+            src: url('fonts/CormorantGaramond-Medium.ttf') format('truetype');
+            font-weight: 500;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Cormorant';
+            src: url('fonts/CormorantGaramond-SemiBold.ttf') format('truetype');
+            font-weight: 600;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Cormorant';
+            src: url('fonts/CormorantGaramond-Italic.ttf') format('truetype');
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        :root {
+            --bg: #f5f2ec;
+            --ink: #1a1612;
+            --gold: #8b7441;
+            --crimson: #6b2020;
+            --stone: #c8bfab;
+            --paper: #eae5da;
+        }
+
+        html { cursor: url('cursor.png') 16 16, crosshair; }
+
+        body {
+            font-family: 'Cormorant', 'Huiwen', Georgia, serif;
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        a { cursor: url('cursor.png') 16 16, pointer; }
+        button { cursor: url('cursor.png') 16 16, pointer; }
+
+        /* ── Login Gate ── */
+        #loginGate {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--bg);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease;
+        }
+
+        #loginGate.hidden { opacity: 0; pointer-events: none; }
+
+        .login-cross {
+            font-size: 32px;
+            color: var(--stone);
+            margin-bottom: 40px;
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        .login-title {
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+
+        .login-title .dot { color: var(--crimson); }
+
+        .login-subtitle {
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--gold);
+            margin-bottom: 48px;
+            letter-spacing: 0.08em;
+            opacity: 0.6;
+        }
+
+        .login-input {
+            width: 280px;
+            padding: 14px 20px;
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-size: 1.1rem;
+            color: var(--ink);
+            background: transparent;
+            border: 1px solid var(--stone);
+            border-radius: 2px;
+            outline: none;
+            text-align: center;
+            letter-spacing: 0.15em;
+            transition: border-color 0.3s ease;
+        }
+
+        .login-input:focus { border-color: var(--ink); }
+
+        .login-input::placeholder {
+            color: var(--stone);
+            font-style: italic;
+        }
+
+        .login-error {
+            color: var(--crimson);
+            font-size: 0.85rem;
+            font-style: italic;
+            margin-top: 12px;
+            height: 20px;
+        }
+
+        .login-enter {
+            margin-top: 24px;
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            padding: 14px 44px;
+            background: var(--ink);
+            color: var(--bg);
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .login-enter:hover { background: var(--crimson); }
+
+        /* ── Main App ── */
+        .app { position: relative; z-index: 1; width: 100%; display: none; }
+        .app.visible { display: flex; flex-direction: column; align-items: center; }
+
+        header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 40px;
+        }
+
+        .header-back {
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            color: var(--ink);
+            text-decoration: none;
+            transition: opacity 0.3s;
+            text-transform: uppercase;
+        }
+
+        .header-back:hover { opacity: 0.5; }
+
+        .header-brand {
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            color: var(--stone);
+            text-transform: uppercase;
+        }
+
+        main {
+            width: 100%;
+            max-width: 680px;
+            padding: 40px 24px 80px;
+        }
+
+        .oracle-heading {
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        .oracle-heading .dot { color: var(--crimson); }
+
+        .oracle-sub {
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--gold);
+            opacity: 0.6;
+            margin-bottom: 40px;
+        }
+
+        .input-area {
+            background: transparent;
+            border: 1px solid rgba(0,0,0,0.08);
+            border-radius: 4px;
+            transition: border-color 0.4s ease;
+        }
+
+        .input-area:focus-within { border-color: rgba(0,0,0,0.2); }
+
+        textarea {
+            width: 100%;
+            padding: 24px 28px;
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--ink);
+            background: transparent;
+            border: none;
+            outline: none;
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        textarea::placeholder {
+            color: var(--stone);
+            font-style: italic;
+        }
+
+        .input-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 28px;
+            border-top: 1px solid rgba(0,0,0,0.04);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .lang-group { display: flex; gap: 2px; }
+
+        .lang-btn {
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            padding: 6px 16px;
+            border: 1px solid rgba(0,0,0,0.08);
+            background: transparent;
+            color: var(--stone);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .lang-btn.active {
+            color: var(--ink);
+            border-color: var(--ink);
+            background: rgba(0,0,0,0.03);
+        }
+
+        .reflect-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            color: var(--stone);
+            cursor: pointer;
+            user-select: none;
+            text-transform: uppercase;
+        }
+
+        .reflect-toggle input {
+            appearance: none;
+            width: 28px;
+            height: 16px;
+            background: rgba(0,0,0,0.08);
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .reflect-toggle input::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: 2px;
+            width: 12px;
+            height: 12px;
+            background: var(--bg);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .reflect-toggle input:checked {
+            background: var(--ink);
+        }
+
+        .reflect-toggle input:checked::before {
+            transform: translateX(12px);
+        }
+
+        .reflect-toggle.on { color: var(--ink); }
+
+        .seek-btn {
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            padding: 12px 36px;
+            background: var(--ink);
+            color: var(--bg);
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .seek-btn:hover { background: var(--crimson); }
+        .seek-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* ── Presence-Only Notice ── (shown when offline / on Vercel) */
+        .presence-notice {
+            display: none;
+            margin-top: 48px;
+            padding: 64px 40px;
+            background: var(--paper);
+            border: 1px solid rgba(0,0,0,0.06);
+            text-align: center;
+            animation: reveal 1.2s ease;
+        }
+
+        .presence-notice.visible { display: block; }
+
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .presence-cross {
+            font-size: 28px;
+            color: var(--stone);
+            margin-bottom: 32px;
+            animation: breathe 4s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.25; transform: scale(1); }
+            50% { opacity: 0.65; transform: scale(1.03); }
+        }
+
+        .presence-title {
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.35em;
+            color: var(--crimson);
+            margin-bottom: 28px;
+            text-transform: uppercase;
+        }
+
+        .presence-latin {
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: var(--ink);
+            margin-bottom: 20px;
+            letter-spacing: 0.01em;
+        }
+
+        .presence-line {
+            width: 60px;
+            height: 1px;
+            background: var(--stone);
+            margin: 28px auto;
+        }
+
+        .presence-body {
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-size: 1rem;
+            line-height: 2;
+            color: rgba(26, 22, 18, 0.6);
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        .presence-zh {
+            margin-top: 18px;
+            font-family: 'Huiwen', 'Cormorant', serif;
+            font-size: 0.95rem;
+            line-height: 2;
+            color: rgba(26, 22, 18, 0.45);
+            max-width: 460px;
+            margin-left: auto;
+            margin-right: auto;
+            letter-spacing: 0.05em;
+        }
+
+        .presence-sig {
+            margin-top: 40px;
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-size: 0.55rem;
+            letter-spacing: 0.3em;
+            color: var(--stone);
+            text-transform: uppercase;
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 48px 20px;
+            font-family: 'Cormorant', 'Huiwen', serif;
+            font-size: 0.55rem;
+            letter-spacing: 0.2em;
+            color: var(--stone);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 600px) {
+            header { padding: 20px 20px; }
+            main { padding: 20px 16px 60px; }
+            .presence-notice { padding: 44px 24px; }
+            .presence-latin { font-size: 1.15rem; }
+            .input-controls { flex-direction: column; align-items: stretch; gap: 14px; }
+            .control-group { justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── Login Gate ── -->
+    <div id="loginGate">
+        <div class="login-cross">✝</div>
+        <div class="login-title">ReViva<span class="dot">.</span></div>
+        <div class="login-subtitle">Biblia Sacra Vulgata — Oracle</div>
+        <input type="password" class="login-input" id="passwordInput" placeholder="Password" onkeydown="if(event.key==='Enter')attemptLogin()">
+        <div class="login-error" id="loginError"></div>
+        <button class="login-enter" onclick="attemptLogin()">Enter</button>
+    </div>
+
+    <!-- ── Main App ── -->
+    <div class="app" id="mainApp">
+        <header>
+            <a href="index.html" class="header-back">← Home</a>
+            <span class="header-brand">Reviva · Oracle</span>
+        </header>
+
+        <main>
+            <h2 class="oracle-heading">Seek<span class="dot">.</span></h2>
+            <p class="oracle-sub">Speak, and the Scripture shall answer</p>
+
+            <div class="input-area">
+                <textarea id="questionInput" placeholder="What weighs upon your heart today?"></textarea>
+                <div class="input-controls">
+                    <div class="control-group">
+                        <div class="lang-group">
+                            <button class="lang-btn active" data-lang="english" onclick="setLang('english')">EN</button>
+                            <button class="lang-btn" data-lang="chinese" onclick="setLang('chinese')">中文</button>
+                        </div>
+                        <label class="reflect-toggle" id="reflectLabel">
+                            <input type="checkbox" id="reflectToggle" onchange="toggleReflect()">
+                            <span>Reflection</span>
+                        </label>
+                    </div>
+                    <button class="seek-btn" id="seekBtn" onclick="seekWisdom()">Seek Wisdom</button>
+                </div>
+            </div>
+
+            <!-- ── Presence-Only Notice ── -->
+            <section class="presence-notice" id="presenceNotice">
+                <div class="presence-cross">✝</div>
+                <div class="presence-title">Praesentia</div>
+                <div class="presence-latin">
+                    "Vox in deserto,<br>
+                    scriptura in manu."
+                </div>
+                <div class="presence-line"></div>
+                <div class="presence-body">
+                    The Oracle speaks only in presence.<br>
+                    This installation requires physical engagement —<br>
+                    the scripture is spoken, the receipt is printed,<br>
+                    the moment is not archived.
+                </div>
+                <div class="presence-zh">
+                    神諭僅在現場顯現。<br>
+                    此裝置需要實體參與——<br>
+                    經文被言說，票據被印出，<br>
+                    此刻不被封存。
+                </div>
+                <div class="presence-sig">— Visit the Exhibition —</div>
+            </section>
+        </main>
+
+        <footer>
+            ReViva — Created by Rowan · Biblia Sacra Vulgata Oracle · CYCU
+        </footer>
+    </div>
+
+    <script>
+        let currentLang = 'english';
+        let reflectionOn = false;
+        let sessionPassword = '';
+
+        // ── Detect runtime environment ──
+        // If hostname is NOT localhost/127.0.0.1, we're on Vercel → presence-only mode
+        const isLocalhost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+
+        function attemptLogin() {
+            const pw = document.getElementById('passwordInput').value;
+            sessionPassword = pw;
+
+            if (!pw.trim()) {
+                document.getElementById('loginError').textContent = 'Please enter the password.';
+                return;
+            }
+
+            document.getElementById('loginGate').classList.add('hidden');
+            document.getElementById('mainApp').classList.add('visible');
+
+            setTimeout(() => {
+                document.getElementById('loginGate').style.display = 'none';
+            }, 800);
+        }
+
+        function setLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(b =>
+                b.classList.toggle('active', b.dataset.lang === lang)
+            );
+        }
+
+        function toggleReflect() {
+            reflectionOn = document.getElementById('reflectToggle').checked;
+            document.getElementById('reflectLabel').classList.toggle('on', reflectionOn);
+        }
+
+        async function seekWisdom() {
+            const q = document.getElementById('questionInput').value.trim();
+            if (!q) return;
+
+            // ── Online mode (Vercel): always show presence notice ──
+            if (!isLocalhost) {
+                document.getElementById('presenceNotice').classList.add('visible');
+                document.getElementById('presenceNotice').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            // ── Local mode: the full oracle.html logic would go here ──
+            // (If you ever host locally and want the full oracle, keep the fetch logic)
+            alert('Running in local mode — please use the full oracle.html for on-site installation.');
+        }
+
+        document.getElementById('questionInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) seekWisdom();
+        });
+
+        document.getElementById('passwordInput').focus();
+    </script>
+</body>
+</html>
